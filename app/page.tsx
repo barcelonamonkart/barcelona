@@ -99,7 +99,6 @@ export default function Home() {
       <UniqueDiningSection />
       {/* <SeasonalMenusSection /> */}
       {/* <SummerSpecialSection /> */}
-      {/* <OfferMenu /> */}
       {/* <MoreThanDrinksSection /> */}
       {/* <InstagramGallery /> */}
       {/* <Testimonial /> */}

@@ -4,7 +4,6 @@ import GlobalBackToTop from "@/components/GlobalBackToTop";
 import Header from "@/components/Header";
 import PageTransitions from "@/components/PageTransitions";
 import SmoothScroll from "@/components/SmoothScroll";
-// import Preloader from "@/components/Preloader";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Popup from "@/components/PopUs";
@@ -125,7 +124,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
-        {/* <Preloader /> */}
         <SmoothScroll />
         <PageTransitions />
         <Header />
@@ -134,7 +132,7 @@ export default function RootLayout({
         <FooterSection />
         <GlobalBackToTop />
       </body>
-      <GoogleAnalytics gaId="G-V2M1RGLJ1Q" />
+      <GoogleAnalytics gaId="G-DZ64ZBR6BW" />
     </html>
   );
 }
