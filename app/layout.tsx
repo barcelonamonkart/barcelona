@@ -132,7 +132,7 @@ export default function RootLayout({
         <FooterSection />
         <GlobalBackToTop />
       </body>
-      <GoogleAnalytics gaId="G-DZ64ZBR6BW" />
+      <GoogleAnalytics gaId="G-MVXQ1TY04F" />
     </html>
   );
 }
