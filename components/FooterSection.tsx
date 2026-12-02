@@ -1,11 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { submitForm } from "@/lib/submitForm";
 export default function FooterSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  // Honeypot: hidden from people, bots tend to fill it.
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const [error, setError] = useState("");
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setStatus("idle");
+    setError("");
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
+    const result = await submitForm("newsletter", { name, email, website });
+    if (result.ok) {
+      setStatus("sent");
+      setName("");
+      setEmail("");
+    } else {
+      setStatus("error");
+      setError(result.error);
+    }
+  };
 
   return (
     <footer className="bg-white text-gray-900 py-16 border-t border-gray-100">
@@ -133,7 +162,7 @@ export default function FooterSection() {
               </h3>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(false)}
+                onClick={closeModal}
                 className="cursor-pointer text-4xl leading-none text-gray-600 hover:text-gray-900"
                 aria-label="Close modal"
               >
@@ -145,7 +174,17 @@ export default function FooterSection() {
               Enter your details and we will keep you posted with fresh updates.
             </p>
 
-            <form className="space-y-10">
+            <form className="space-y-10" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7">
                 <input
                   type="text"
@@ -168,10 +207,21 @@ export default function FooterSection() {
 
               <button
                 type="submit"
+                disabled={status === "sending"}
                 className="cursor-pointer bg-amber-600 hover:bg-amber-500 disabled:bg-amber-300 disabled:cursor-not-allowed text-white px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase transition-colors shadow-[0_6px_12px_rgba(0,0,0,0.12)]"
               >
-                Sign Me Up
+                {status === "sending" ? "Sending..." : "Sign Me Up"}
               </button>
+              <div aria-live="polite" className="text-sm font-sans-body">
+                {status === "sent" ? (
+                  <p className="text-green-700">
+                    Thank you! You are on the list for our daily offers.
+                  </p>
+                ) : null}
+                {status === "error" ? (
+                  <p className="text-red-600">{error}</p>
+                ) : null}
+              </div>
             </form>
           </div>
         </div>

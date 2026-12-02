@@ -1,13 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { submitForm } from "@/lib/submitForm";
 
 const GetInTouchSection = () => {
   const brandOrange = "#E05A0A";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  // Honeypot: hidden from people, bots tend to fill it.
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
+    const result = await submitForm("contact", {
+      name,
+      email,
+      message,
+      website,
+    });
+    if (result.ok) {
+      setStatus("sent");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } else {
+      setStatus("error");
+      setError(result.error);
+    }
+  };
 
   return (
     <section className="w-full min-h-[700px] flex flex-col lg:flex-row overflow-hidden font-sans">
@@ -51,7 +80,17 @@ const GetInTouchSection = () => {
             </p>
           </header>
 
-          <form className="space-y-8">
+          <form className="space-y-8" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
             <div className="space-y-6">
               <div className="relative">
                 <input
@@ -93,11 +132,23 @@ const GetInTouchSection = () => {
             {/* Submit Button with requested hover effects */}
             <button
               type="submit"
-              className="font-jost  bg-amber-600 px-10 py-4 text-white font-bold text-[13px] tracking-[0.2em] uppercase transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(245,158,11,0.3)] active:scale-95 shadow-md"
+              disabled={status === "sending"}
+              className="font-jost  bg-amber-600 px-10 py-4 text-white font-bold text-[13px] tracking-[0.2em] uppercase transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(245,158,11,0.3)] active:scale-95 shadow-md disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               // style={{ backgroundColor: brandOrange }}
             >
-              Send Your Message
+              {status === "sending" ? "Sending..." : "Send Your Message"}
             </button>
+            <div aria-live="polite" className="font-jost text-sm">
+              {status === "sent" ? (
+                <p className="text-green-700">
+                  Thank you! Your message has been sent. We will get back to
+                  you shortly.
+                </p>
+              ) : null}
+              {status === "error" ? (
+                <p className="text-red-600">{error}</p>
+              ) : null}
+            </div>
           </form>
         </div>
       </div>

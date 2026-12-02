@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  // Static export is off: the form API route (/api/forms) needs a server.
+  // output: "export",
   trailingSlash: true,
   images: {
     unoptimized: true,

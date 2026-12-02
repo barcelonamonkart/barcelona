@@ -1,7 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { X } from "lucide-react";
+import { submitForm } from "@/lib/submitForm";
 
 type LargePartyInquiryFormProps = {
   brandOrange: string;
@@ -21,12 +28,23 @@ type FormValues = {
 const INVALID_PHONE_ERROR =
   "Invalid phone number! please enter correct phone number";
 const REQUIRED_PHONE_ERROR = "Phone is required.";
+const PAST_DATE_ERROR = "Please choose a date after today.";
+
+// Earliest selectable event date (tomorrow) as YYYY-MM-DD in the visitor's
+// local time. Today and past dates are not allowed.
+const getMinEventDate = () => {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
 
 const LargePartyInquiryForm = ({
   brandOrange,
   onClose,
 }: LargePartyInquiryFormProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [minEventDate] = useState(getMinEventDate);
 
   const [formValues, setFormValues] = useState<FormValues>({
     fullName: "",
@@ -41,6 +59,59 @@ const LargePartyInquiryForm = ({
     Partial<Record<keyof FormValues, string>>
   >({});
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Honeypot: hidden from people, bots tend to fill it.
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const errors: Partial<Record<keyof FormValues, string>> = {};
+    if (!formValues.fullName.trim()) errors.fullName = "required";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email.trim())) {
+      errors.email = "invalid";
+    }
+    if (formValues.phone.length === 0) {
+      errors.phone = REQUIRED_PHONE_ERROR;
+    } else if (!/^\d{10}$/.test(formValues.phone)) {
+      errors.phone = INVALID_PHONE_ERROR;
+    }
+    if (!formValues.eventDate) errors.eventDate = "required";
+    else if (formValues.eventDate < minEventDate) {
+      errors.eventDate = PAST_DATE_ERROR;
+    }
+    if (!formValues.guestCount) errors.guestCount = "required";
+    if (!formValues.eventType) errors.eventType = "required";
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      setStatus("error");
+      setSubmitError("Please fill in the highlighted fields.");
+      return;
+    }
+
+    setStatus("sending");
+    setSubmitError("");
+    const result = await submitForm("event", { ...formValues, website });
+    if (result.ok) {
+      setStatus("sent");
+      setFormValues({
+        fullName: "",
+        email: "",
+        phone: "",
+        eventDate: "",
+        guestCount: "",
+        eventType: "",
+        message: "",
+      });
+    } else {
+      setStatus("error");
+      setSubmitError(result.error);
+    }
+  };
 
   const handleClose = useCallback(() => {
     setIsVisible(false);
@@ -109,7 +180,17 @@ const LargePartyInquiryForm = ({
           Share your event details and our team will contact you shortly.
         </p>
 
-        <form noValidate className="space-y-6">
+        <form noValidate className="space-y-6" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-0 w-0 opacity-0"
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <input
               type="text"
@@ -205,23 +286,33 @@ const LargePartyInquiryForm = ({
                 <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
               ) : null}
             </div>
-            <input
-              type="date"
-              name="eventDate"
-              value={formValues.eventDate}
-              onChange={(event) => {
-                const value = event.target.value;
-                setFormValues((prev) => ({ ...prev, eventDate: value }));
-                if (value.trim()) {
-                  setFieldErrors((prev) => ({ ...prev, eventDate: undefined }));
-                }
-              }}
-              className={`w-full border-b py-2 text-sm text-gray-800 outline-none transition-colors ${
-                fieldErrors.eventDate
-                  ? "border-red-500 focus:border-red-500"
-                  : "border-gray-200 focus:border-[#f59e0b]"
-              }`}
-            />
+            <div>
+              <input
+                type="date"
+                name="eventDate"
+                min={minEventDate}
+                value={formValues.eventDate}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setFormValues((prev) => ({ ...prev, eventDate: value }));
+                  setFieldErrors((prev) => ({
+                    ...prev,
+                    eventDate:
+                      value && value < minEventDate ? PAST_DATE_ERROR : undefined,
+                  }));
+                }}
+                className={`w-full border-b py-2 text-sm text-gray-800 outline-none transition-colors ${
+                  fieldErrors.eventDate
+                    ? "border-red-500 focus:border-red-500"
+                    : "border-gray-200 focus:border-[#f59e0b]"
+                }`}
+              />
+              {fieldErrors.eventDate === PAST_DATE_ERROR ? (
+                <p className="mt-1 text-xs text-red-600">
+                  {fieldErrors.eventDate}
+                </p>
+              ) : null}
+            </div>
             <select
               name="guestCount"
               value={formValues.guestCount}
@@ -293,11 +384,23 @@ const LargePartyInquiryForm = ({
 
           <button
             type="submit"
-            className="cursor-pointer  px-8 py-3 text-white font-bold text-xs tracking-[0.2em] uppercase transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(245,158,11,0.3)] active:scale-95 shadow-md"
+            disabled={status === "sending"}
+            className="cursor-pointer  px-8 py-3 text-white font-bold text-xs tracking-[0.2em] uppercase transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(245,158,11,0.3)] active:scale-95 shadow-md disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             style={{ backgroundColor: brandOrange }}
           >
-            Submit Inquiry
+            {status === "sending" ? "Sending..." : "Submit Inquiry"}
           </button>
+          <div aria-live="polite" className="text-sm">
+            {status === "sent" ? (
+              <p className="text-green-700">
+                Thank you! Your inquiry has been sent. Our team will contact
+                you shortly.
+              </p>
+            ) : null}
+            {status === "error" ? (
+              <p className="text-red-600">{submitError}</p>
+            ) : null}
+          </div>
         </form>
       </div>
     </div>
