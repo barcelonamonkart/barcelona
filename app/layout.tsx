@@ -8,14 +8,17 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Popup from "@/components/PopUs";
 
+const HOME_TITLE = "Barcelona Tavern | Spanish Tapas & Cocktails in Calgary";
+const HOME_DESCRIPTION =
+  "Discover Spanish-inspired tapas, seafood paella, handcrafted cocktails and happy hour at Barcelona Tavern in downtown Calgary. Book your table today!";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.barcelonatavern.ca"),
   title: {
-    default: "Barcelona Tavern",
+    default: HOME_TITLE,
     template: "%s | Barcelona Tavern",
   },
-  description:
-    "Barcelona Tavern is a downtown Calgary spot for craft cocktails, great food, private events, and good times on tap at 318 8 Ave SW.",
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
@@ -40,9 +43,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Barcelona Tavern | Cocktails, Dining & Events in Downtown Calgary",
-    description:
-      "Discover Barcelona Tavern for craft cocktails, good food, private events, and a lively atmosphere in the heart of downtown Calgary.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     siteName: "Barcelona Tavern",
     type: "website",
     locale: "en_CA",
@@ -58,9 +60,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Barcelona Tavern | Cocktails, Dining & Events in Downtown Calgary",
-    description:
-      "Craft cocktails, good food, private events, and vibrant nights out at Barcelona Tavern in downtown Calgary.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/interior1.jpg"],
   },
   verification: {

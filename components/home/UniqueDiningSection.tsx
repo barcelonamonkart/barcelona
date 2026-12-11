@@ -67,12 +67,13 @@ export default function UniqueDiningSection() {
                 />
                 {/* text-[#363636] */}
                 <p className="text-gray-600  font-jost leading-relaxed text-sm md:text-[18px] mb-10 max-w-xl">
-                  In Barcelona, the tavern is where everyone ends up: after
-                  work, before the game, and long after dinner should have
-                  ended. We brought that spirit to Stephen Avenue. Share tapas
-                  and paella, pour a jug of sangria, and settle in with friends,
-                  family or the whole office. Pull up a chair, stay a while.
-                  Nobody&apos;s in a hurry here.
+                  In Barcelona, people go to the tavern to hang out after work,
+                  before the game, and after dinner. We have taken that concept
+                  and put it on Stephen Avenue. Our Spanish Restaurant was
+                  designed to be used as a place to share tapas and paella,
+                  pour a jug of sangria, and spend time with your friends,
+                  family, or even your entire work group. Come on in, sit down,
+                  relax, and enjoy yourself.
                 </p>
 
                 <Link

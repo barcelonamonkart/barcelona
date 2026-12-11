@@ -88,15 +88,17 @@ export default function WelcomeSection() {
             <Reveal delay={400}>
               <div className="mb-10">
                 <p className="font-jost font-light text-[#363636] text-base md:text-[17px] leading-[1.75] mb-3  max-w-[590px] mx-auto lg:mx-0">
-                  Barcelona has always been a place where people come for the
-                  food and stay for each other. Tapas and paella move across the
-                  table, drinks turn a night into a memory, and a room full of
-                  people feels like it belongs to them.
+                  Barcelona has always been a place that people go to eat and
+                  stay to meet other people. Paella and tapas are passed around
+                  tables, drinks create memories of an evening, where everyone
+                  seems to be there because they want to be.
                 </p>
                 <p className="font-jost font-light text-[#363636] text-base md:text-[17px] leading-[1.75]  max-w-[590px] mx-auto lg:mx-0">
-                  Whether you&apos;re stopping by for lunch, planning dinner, or
-                  meeting friends for drinks, discover a downtown Calgary dining
-                  experience that feels lively, relaxed, and welcoming.
+                  If you are looking for an exciting yet relaxed and friendly
+                  place to eat in downtown Calgary, whether you&apos;re having
+                  lunch, planning dinner, or going out with your friends for
+                  some drinks, you will find it at Barcelona Tavern in downtown
+                  Calgary.
                 </p>
               </div>
 

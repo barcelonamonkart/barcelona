@@ -52,11 +52,14 @@ export default function PrivateDiningSection() {
             Private Dining Room
           </h2>
           <p className="text-gray-600 font-jost leading-relaxed text-sm md:text-base mb-10">
-            Business lunches, birthday dinners, rehearsal dinners and wedding
-            receptions. Our private dining room gives your group its own corner
-            of the tavern, with a set menu built around your guests. Choose
-            tapas to share, family-style platters or a chef&apos;s set menu, and
-            we&apos;ll handle the rest.
+            With our Private Dining Room, you will have a designated area in the
+            restaurant for your group to dine. Available for many events,
+            including but not limited to business lunches, birthday dinners,
+            rehearsal dinners, and wedding receptions. We will create a
+            custom-designed menu for each of your guests based on their
+            individual tastes. There are several different menus available for
+            you to select from, including small plate tapas, family style
+            service, and a chef&apos;s set menu.
           </p>
           <Link
             href="/contact"
