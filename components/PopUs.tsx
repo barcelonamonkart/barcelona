@@ -4,12 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const DEFAULT_POSTER = {
-  src: "/images/pop-up-happy-hour.jpeg",
-  alt: "Happy Hour Poster",
-};
-
-// Index = Date.getDay() (0 = Sunday). Weekend falls back to the default poster.
+// Index = Date.getDay() (0 = Sunday). No popup on weekends.
 const WEEKLY_POSTERS: Record<number, { src: string; alt: string }> = {
   1: { src: "/weeklyFeatures/monday.png", alt: "Monday Weekly Feature" },
   2: { src: "/weeklyFeatures/tuesday.png", alt: "Tuesday Weekly Feature" },
@@ -20,11 +15,15 @@ const WEEKLY_POSTERS: Record<number, { src: string; alt: string }> = {
 
 export default function Popup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [poster, setPoster] = useState(DEFAULT_POSTER);
+  const [poster, setPoster] = useState<{ src: string; alt: string } | null>(
+    null,
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setPoster(WEEKLY_POSTERS[new Date().getDay()] ?? DEFAULT_POSTER);
+      const todaysPoster = WEEKLY_POSTERS[new Date().getDay()];
+      if (!todaysPoster) return;
+      setPoster(todaysPoster);
       setIsOpen(true);
     }, 3000);
 
@@ -49,7 +48,7 @@ export default function Popup() {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !poster) return null;
 
   return (
     <div
@@ -57,11 +56,7 @@ export default function Popup() {
       onClick={() => setIsOpen(false)}
     >
       <div
-        className={`relative w-full overflow-hidden ${
-          poster === DEFAULT_POSTER
-            ? "max-w-[600px] lg:max-w-[800px]"
-            : "max-w-[min(95vw,70vh,800px)]"
-        }`}
+        className="relative w-full overflow-hidden max-w-[min(95vw,70vh,800px)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button - Top Right */}
@@ -76,9 +71,7 @@ export default function Popup() {
         <Link
           href="/menu/?tab=HAPPY_HOURS"
           onClick={() => setIsOpen(false)}
-          className={`relative block w-full cursor-pointer ${
-            poster === DEFAULT_POSTER ? "aspect-[3/2]" : "aspect-square"
-          }`}
+          className="relative block w-full cursor-pointer aspect-square"
         >
           <Image
             src={poster.src}

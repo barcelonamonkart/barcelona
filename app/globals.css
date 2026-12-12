@@ -289,3 +289,51 @@ html {
     transform: translateX(6px);
   }
 }
+
+/* Christmas lights fade in once the header entrance animation has finished. */
+@keyframes xmasLightsIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Preloader: the logo fills from the bottom with a moving wave, then the
+   screen fades out. CSS only, so it works from the first paint. */
+.preloader {
+  animation: preloaderOut 0.6s ease 2.4s forwards;
+}
+.preloader-fill {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q20 0 40 6 T80 6 V12 H0Z'/%3E%3C/svg%3E");
+  mask-image: var(--wave), linear-gradient(#000, #000);
+  mask-size: 80px 12px, 100% calc(100% - 11px);
+  mask-repeat: repeat-x, no-repeat;
+  mask-position: 0 0, 0 100%;
+  animation:
+    preloaderRise 2.1s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s both,
+    preloaderWave 0.9s linear infinite;
+}
+/* Moves opposite to the fill, so the logo itself stays still. */
+.preloader-counter {
+  animation: preloaderCounter 2.1s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s both;
+}
+
+@keyframes preloaderRise {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes preloaderCounter {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@keyframes preloaderWave {
+  from { mask-position: 0 0, 0 100%; }
+  to { mask-position: 80px 0, 0 100%; }
+}
+@keyframes preloaderOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { animation-delay: 0.6s; }
+  .preloader-fill,
+  .preloader-counter { animation: none; }
+}

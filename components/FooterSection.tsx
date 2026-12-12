@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitForm } from "@/lib/submitForm";
+import XmasLights from "./christmas/XmasLights";
 export default function FooterSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState("");
@@ -37,6 +38,8 @@ export default function FooterSection() {
   };
 
   return (
+    <>
+    <XmasLights placement="top" />
     <footer className="bg-white text-gray-900 py-16 border-t border-gray-100">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 text-center lg:text-left mb-16">
@@ -227,5 +230,6 @@ export default function FooterSection() {
         </div>
       ) : null}
     </footer>
+    </>
   );
 }

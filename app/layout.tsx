@@ -7,6 +7,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Popup from "@/components/PopUs";
+import Preloader from "@/components/Preloader";
+import XmasOverlays from "@/components/christmas/XmasOverlays";
 
 const HOME_TITLE = "Barcelona Tavern | Spanish Tapas & Cocktails in Calgary";
 const HOME_DESCRIPTION =
@@ -125,6 +127,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
+        <Preloader />
+        <XmasOverlays />
         <SmoothScroll />
         <PageTransitions />
         <Header />

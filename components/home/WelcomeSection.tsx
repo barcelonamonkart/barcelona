@@ -6,12 +6,15 @@ import Reveal from "./Reveal";
 import ScrollShift from "./ScrollShift";
 import ScrollFillHeading from "./ScrollFillHeading";
 import StaggerText from "./StaggerText";
+import XmasOrnaments from "../christmas/XmasOrnaments";
 
 // Same amber as the vertical tagline (text-amber-600, rgb(225, 113, 0)).
 const AMBER = [225, 113, 0];
 
 export default function WelcomeSection() {
   return (
+    <>
+    <XmasOrnaments />
     <section className="relative w-full bg-white py-20 lg:pt-[122px] lg:pb-[116px] overflow-hidden">
       {/* Patterned panel on the right */}
       {/* bg-[#ffebdf] */}
@@ -145,5 +148,6 @@ export default function WelcomeSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
