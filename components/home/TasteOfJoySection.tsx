@@ -8,7 +8,7 @@ const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
   {
     name: "Happy Hours",
     img: "/happyhours.jpg",
-    ref: "/menu/?tab=HAPPY_HOURS"
+    ref: "/happy-hour/"
   },
   {
     name: "DRinks & Cocktails",
