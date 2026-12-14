@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 
 // Index = Date.getDay() (0 = Sunday). No popup on weekends.
 const WEEKLY_POSTERS: Record<number, { src: string; alt: string }> = {
-  1: { src: "/weeklyFeatures/monday.png", alt: "Monday Weekly Feature" },
-  2: { src: "/weeklyFeatures/tuesday.png", alt: "Tuesday Weekly Feature" },
-  3: { src: "/weeklyFeatures/wednesday.png", alt: "Wednesday Weekly Feature" },
-  4: { src: "/weeklyFeatures/thurday.png", alt: "Thursday Weekly Feature" },
-  5: { src: "/weeklyFeatures/friday.png", alt: "Friday Weekly Feature" },
+  1: { src: "/weeklyFeatures/monday.webp", alt: "Monday Weekly Feature" },
+  2: { src: "/weeklyFeatures/tuesday.webp", alt: "Tuesday Weekly Feature" },
+  3: { src: "/weeklyFeatures/wednesday.webp", alt: "Wednesday Weekly Feature" },
+  4: { src: "/weeklyFeatures/thurday.webp", alt: "Thursday Weekly Feature" },
+  5: { src: "/weeklyFeatures/friday.webp", alt: "Friday Weekly Feature" },
 };
 
 export default function Popup() {
