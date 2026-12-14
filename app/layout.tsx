@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Popup from "@/components/PopUs";
+import { RESERVATION_URL } from "@/lib/reservation";
 import Preloader from "@/components/Preloader";
 import XmasOverlays from "@/components/christmas/XmasOverlays";
 
@@ -74,13 +75,16 @@ export const metadata: Metadata = {
 const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
+  "@id": "https://www.barcelonatavern.ca/#restaurant",
   name: "Barcelona Tavern",
   image: "https://www.barcelonatavern.ca/interior1.jpg",
   url: "https://www.barcelonatavern.ca",
   telephone: "+1-403-265-6555",
   email: "events@barcelonatavern.com",
   priceRange: "$$",
-  servesCuisine: ["Cocktail Bar", "North American"],
+  servesCuisine: ["Spanish", "Tapas", "Cocktail Bar", "North American"],
+  hasMenu: "https://www.barcelonatavern.ca/menu/",
+  acceptsReservations: RESERVATION_URL,
   address: {
     "@type": "PostalAddress",
     streetAddress: "318 8 Ave SW",

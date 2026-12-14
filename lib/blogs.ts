@@ -15,6 +15,7 @@ export type BlogPost = {
   highlight: string;
   extraContent: string[];
   relatedSlugs?: string[];
+  cta?: { label: string; href: string };
 };
 
 const blogPosts = blogsData as BlogPost[];
@@ -31,6 +32,13 @@ const parseBlogDate = (date: string) => {
   }
 
   return new Date(date);
+};
+
+// YYYY-MM-DD, the format search engines expect.
+export const toIsoDate = (date: string) => {
+  const parsed = parseBlogDate(date);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
 };
 
 export const formatBlogDate = (date: string) =>

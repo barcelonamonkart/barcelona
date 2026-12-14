@@ -11,7 +11,10 @@ import {
   getNextBlog,
   getPreviousBlog,
   getRelatedBlogs,
+  toIsoDate,
 } from "@/lib/blogs";
+import BlogBlocks from "@/components/blog/BlogBlocks";
+import { RESERVATION_URL } from "@/lib/reservation";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -43,8 +46,8 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       type: "article",
-      url: `https://www.barcelonatavern.ca/blog/${post.slug}`,
-      publishedTime: post.publishedAt,
+      url: `https://www.barcelonatavern.ca/blog/${post.slug}/`,
+      publishedTime: toIsoDate(post.publishedAt),
       images: [
         {
           url: post.heroImage,
@@ -75,8 +78,44 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
   const nextPost = getNextBlog(post.slug);
   const previousPost = getPreviousBlog(post.slug);
 
+  const siteUrl = "https://www.barcelonatavern.ca";
+  const postUrl = `${siteUrl}/blog/${post.slug}/`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      image: `${siteUrl}${post.heroImage}`,
+      datePublished: toIsoDate(post.publishedAt),
+      mainEntityOfPage: postUrl,
+      author: { "@type": "Organization", name: "Barcelona Tavern", url: siteUrl },
+      publisher: { "@id": `${siteUrl}/#restaurant` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        ["Home", `${siteUrl}/`],
+        ["Blog", `${siteUrl}/blog/`],
+        [post.title, postUrl],
+      ].map(([name, item], index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item,
+      })),
+    },
+  ];
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative min-h-[60vh] w-full overflow-hidden">
         <Image
           src={post.heroImage}
@@ -102,9 +141,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
       <section className="bg-white px-6 py-16 md:px-10 lg:px-16">
         <article className="mx-auto max-w-6xl text-[#222]">
           <div className="font-jost space-y-8 text-base md:text-lg leading-8 text-[#444]">
-            {post.content.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            <BlogBlocks blocks={post.content} />
           </div>
 
           <div className="relative my-12 aspect-[16/10] w-full overflow-hidden bg-gray-100">
@@ -122,10 +159,18 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
           </h2>
 
           <div className="font-jost mt-8 space-y-7 text-base md:text-lg leading-8 text-[#444]">
-            {post.extraContent.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <BlogBlocks blocks={post.extraContent} />
           </div>
+
+          {post.cta ? (
+            <Link
+              href={post.cta.href === "reserve" ? RESERVATION_URL : post.cta.href}
+              target={post.cta.href === "reserve" ? "_blank" : undefined}
+              className="mt-10 inline-block bg-amber-600 px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-amber-500"
+            >
+              {post.cta.label}
+            </Link>
+          ) : null}
 
           <div className="mt-10 flex flex-col gap-6 border-y border-gray-200 py-8 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap items-center gap-2">

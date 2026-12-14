@@ -4,8 +4,17 @@
     "title": "Gather Around the Table for Game Night in Calgary",
     "excerpt": "Make game night a shared occasion with Mediterranean-inspired food and a welcoming downtown Calgary tavern atmosphere.",
     "publishedAt": "04-09-2026",
-    "categories": ["Calgary", "Guides"],
-    "tags": ["Calgary", "Game Night", "Shared Plates", "Downtown", "Gathering"],
+    "categories": [
+      "Calgary",
+      "Guides"
+    ],
+    "tags": [
+      "Calgary",
+      "Game Night",
+      "Shared Plates",
+      "Downtown",
+      "Gathering"
+    ],
     "heroImage": "/images/drinks11.jpg",
     "featureImage": "/images/bar.jpg",
     "listImage": "/images/drinks6.jpg",
@@ -23,50 +32,69 @@
     ],
     "relatedSlugs": [
       "happy-hour-barcelona-tavern-calgary",
-      "corporate-christmas-party-venue-17th-ave-calgary"
+      "corporate-christmas-party-venue-downtown-calgary"
     ],
-    "public": false 
+    "public": false
   },
   {
-    "slug": "corporate-christmas-party-venue-17th-ave-calgary",
-    "title": "Planning a Private Event in Downtown Calgary",
-    "excerpt": "Host a gathering around shared food and warm hospitality at Barcelona Tavern, a downtown Calgary venue with private dining options.",
-    "publishedAt": "26-09-2026",
-    "categories": ["Events", "Guides"],
+    "slug": "corporate-christmas-party-venue-downtown-calgary",
+    "title": "Corporate Christmas Party Venue in Downtown Calgary",
+    "excerpt": "Planning a corporate Christmas party in downtown Calgary? Tapas, paella, cocktails and private dining for groups of 12 to 100+ at Barcelona Tavern.",
+    "publishedAt": "14-12-2026",
+    "categories": [
+      "Events",
+      "Guides"
+    ],
     "tags": [
+      "Christmas Party",
+      "Corporate Events",
       "Private Dining",
-      "Calgary Events",
       "Group Dining",
-      "Downtown Calgary",
-      "Celebrations"
+      "Downtown Calgary"
     ],
     "heroImage": "/events.webp",
     "featureImage": "/dining.jpg",
     "listImage": "/interiorlandscape.png",
     "content": [
-      "The best gatherings feel personal. Whether you are bringing colleagues together, celebrating with family, or planning a dinner with friends, the right room and a thoughtful meal help everyone settle in.",
-      "Barcelona Tavern private dining spaces offer a warm, stylish setting for occasions from intimate dinners to corporate gatherings. Mediterranean-inspired flavours and Calgary hospitality shape an experience designed to feel effortless and memorable.",
-      "Tapas bring variety to the table, and paella can make a memorable centrepiece for a group meal. The events team can help you explore the available space and menu options.",
-      "Barcelona Tavern is at 318 8th Avenue SW, across from Bankers Hall on Stephen Avenue in downtown Calgary. For private dining and event enquiries, contact the team through the restaurant website."
+      "A good corporate Christmas party does not need a banquet hall or a long programme. It needs food people want to share, a drink in hand, and a room where the team can actually talk to each other. If you are looking for a corporate Christmas party venue in downtown Calgary, Barcelona Tavern is a Spanish-inspired tavern at 318 8 Ave SW, on Stephen Avenue, close enough for most downtown offices to walk over after work.",
+      "Group size is usually the first question. We can set you up with a semi-private corner for around 12 people, or the whole room for 100 or more. That covers a small department dinner as well as a company-wide celebration, and we build the evening around the group you are bringing.",
+      "For the food, you have three easy directions. Small plate tapas keep people moving and mixing, which suits a standing reception or a team that does not all know each other yet. Family-style service puts platters in the middle of the table for a relaxed sit-down dinner. A chef's set menu gives you a planned meal from start to finish, so nobody has to think about ordering.",
+      "Paella makes a natural centrepiece for a holiday table. Our menu includes a seafood paella, a steak and shrimp paella, a blackened chicken paella and a Chef's Party Paella made for sharing. Wood-fired pizzas, such as the Margherita or the Truffled Mushroom, are an easy addition for bigger groups, and churros are a good way to finish. Ask us about the current menu and pricing when you enquire, as both can change.",
+      "Drinks can be arranged as a curated package. The bar pours sangria, gin and tonics in several flavours, house cocktails, wine, sparkling and draught beer. We also have mocktails, such as the Strawberry Rhubarb Fizz and the Mucho Mango Mule, so colleagues who are not drinking are part of the toast too."
     ],
-    "highlight": "A WELCOMING ROOM, FOOD MADE FOR SHARING, AND A GATHERING THAT FEELS LIKE YOURS.",
+    "highlight": "FOOD MADE FOR SHARING, A ROOM FOR YOUR TEAM, AND A CHRISTMAS PARTY PEOPLE ENJOY.",
     "extraContent": [
-      "When you enquire, it helps to have a preferred date, an estimated guest count, and a sense of the occasion. The team can use those details to guide the conversation.",
-      "From an intimate dinner to a corporate gathering, Barcelona Tavern brings together a comfortable setting, Mediterranean-inspired food, and personal Calgary hospitality."
+      "Timing matters in December, so ask early and keep a second date in mind. We open at 11 am on Monday, 7 am from Tuesday to Friday and 4 pm on Saturday, and we are closed on Sunday. A weekday lunch is a good option if your team finds evenings hard to manage, while a Saturday evening can run later, with closing at 2 am.",
+      "To get a clear answer quickly, send us your preferred date and a backup, an estimated guest count, your arrival time, the style of food you have in mind, a rough budget per person, and any dietary needs or allergies. It also helps to say whether your company will cover all drinks, a set number, or food only.",
+      "Ready to plan your Christmas party? Send an enquiry through our private dining page, call +1 403-265-6555, or email events@barcelonatavern.com and our team will talk you through the options."
     ],
     "relatedSlugs": [
       "watch-the-flames-on-17th-ave-red-mile-guide",
       "happy-hour-barcelona-tavern-calgary"
     ],
-    "public": false
+    "public": false,
+    "cta": {
+      "label": "Enquire about your event",
+      "href": "/events"
+    }
   },
   {
     "slug": "happy-hour-barcelona-tavern-calgary",
     "title": "Happy Hour at Barcelona Tavern: Tapas, Cocktails, and Calgary Company",
     "excerpt": "Explore Tapas Time and From The Bar at Barcelona Tavern, with shareable plates, drink specials, and a relaxed downtown Calgary gathering place.",
     "publishedAt": "09-10-2026",
-    "categories": ["Happy Hour", "Dining", "Calgary"],
-    "tags": ["Barcelona Tavern", "Happy Hour", "Tapas", "Cocktails", "Downtown Calgary"],
+    "categories": [
+      "Happy Hour",
+      "Dining",
+      "Calgary"
+    ],
+    "tags": [
+      "Barcelona Tavern",
+      "Happy Hour",
+      "Tapas",
+      "Cocktails",
+      "Downtown Calgary"
+    ],
     "heroImage": "/images/drinks.jpg",
     "featureImage": "/images/food2.jpg",
     "listImage": "/images/drinks.jpg",
@@ -84,8 +112,192 @@
     ],
     "relatedSlugs": [
       "watch-the-flames-on-17th-ave-red-mile-guide",
-      "corporate-christmas-party-venue-17th-ave-calgary"
+      "corporate-christmas-party-venue-downtown-calgary"
     ],
     "public": true
+  },
+  {
+    "slug": "spanish-food-calgary-tapas-paella",
+    "public": true,
+    "title": "Spanish Food in Calgary: Tapas & Paella",
+    "excerpt": "A guide to Spanish food in Calgary: how to order tapas, what makes a good paella, and what to look for in a Spanish restaurant.",
+    "publishedAt": "11-11-2026",
+    "categories": [
+      "Food",
+      "Guides"
+    ],
+    "tags": [
+      "Spanish Food",
+      "Tapas",
+      "Paella",
+      "Calgary Restaurants",
+      "Downtown Calgary"
+    ],
+    "heroImage": "/images/food2.jpg",
+    "featureImage": "/images/food.jpg",
+    "listImage": "/images/food2.jpg",
+    "content": [
+      "Spanish food in Calgary starts from an idea Spain has always had: a meal is never a rush. Plates arrive when they're ready, land in the middle of the table, and the conversation carries on long after the food is gone. From shared tapas to a pan of paella, it's an unhurried way to eat.",
+      "That's the heart of Spanish food, and it's a big part of why it works so well for a night out in Calgary. This guide covers the two dishes people ask about most, tapas and paella, with a few practical tips for ordering them like you've done it before.",
+      "## What Makes Spanish Food Worth Seeking Out",
+      "Spanish cooking isn't one cuisine so much as many. The coast leans on seafood. Inland kitchens favour meat, beans and rice. Olive oil runs through nearly all of it, and the ingredients tend to do the talking: ripe tomatoes, garlic, smoked paprika, saffron.",
+      "What ties it together is how people eat. Instead of one plate each, a Spanish table is built from many: a few small dishes to start, something rice-based in the middle, and nobody counting who ordered what. It's a style that rewards curiosity. You try more, you talk more, and you leave having tasted half the menu.",
+      "## Tapas in Calgary: How to Order Them",
+      "Tapas are small plates, but the word describes a way of eating more than a particular dish. You order a few, put them in the middle of the table, and keep going until everyone is happy. If you're looking for tapas in Calgary, the simplest test is whether the menu makes sharing easy.",
+      "A few tips if it's your first time:",
+      "- **Order in rounds.** Start with two or three plates, see how the table feels, then add more.",
+      "- **Mix it up.** Pair something crispy with something fresh, and something from the sea with something from the land.",
+      "- **Order for the table, not for yourself.** Everything goes in the middle.",
+      "- **Size it right.** As a rule of thumb, plan on two to three plates per person for a full meal, and a little more if you're hungry.",
+      "### Spanish tapas dishes worth knowing",
+      "You'll see these on most Spanish menus, and they're a good place to start:",
+      "- **Patatas bravas:** crisp fried potatoes with a spicy tomato or garlic sauce. A classic for good reason.",
+      "- **Gambas al ajillo:** prawns sizzling in garlic and olive oil. Order bread for the oil.",
+      "- **Croquetas:** crunchy outside, creamy inside, and usually gone in two bites.",
+      "- **Pan con tomate:** toasted bread rubbed with ripe tomato, olive oil, and salt. Simple, and surprisingly hard to stop eating.",
+      "- **Tortilla española:** a thick potato and egg omelette, served in wedges, warm or at room temperature.",
+      "- **Pimientos de Padrón:** small blistered green peppers. Most are mild; now and then one isn't.",
+      "- **Aceitunas:** olives, the easiest thing to put on the table while you decide."
+    ],
+    "highlight": "Paella: What It Is and How to Eat It",
+    "extraContent": [
+      "Paella comes from Valencia, on Spain's eastern coast. The word actually refers to the wide, shallow pan it's cooked in. Traditionally, it was made over an open fire and shared straight from the pan, often at a long lunch.",
+      "What makes a good one? Start with the rice: short- or medium-grain varieties, such as bomba, that soak up flavour without turning mushy. Add saffron for colour and aroma, good olive oil and a well-made stock, then build on that with chicken, seafood or vegetables. The rice is spread thin so it cooks evenly, and the prize is the socarrat, the toasted, caramelised layer that forms at the bottom of the pan. If someone at the table is scraping the pan, that's a good sign.",
+      "### The main types of paella",
+      "- **Valencian:** chicken, rabbit and beans. This is the traditional style.",
+      "- **Seafood:** prawns, mussels and other seafood. The coastal version, and the one many people picture.",
+      "- **Mixed:** seafood and meat in the same pan, for tables that can't decide.",
+      "- **Vegetable:** seasonal vegetables and saffron rice, a good choice if you want the rice itself to take centre stage.",
+      "Valencians will tell you theirs is the real one, and they have a case. But every version is worth ordering. If you're looking for paella in Calgary, ask whether it's cooked to order and whether you can share a pan.",
+      "## Is Spanish Food the Same as Mediterranean Food?",
+      "Not quite, but they overlap a lot. Much of Spain's cooking sits inside the Mediterranean tradition: olive oil, rice, seafood, vegetables, and long meals with company. Spain also has Atlantic coasts and inland regions with their own habits, so Spanish food has an identity of its own.",
+      "If you're searching for Mediterranean food in Calgary and aren't sure where to start, tapas and paella are an easy way in. The flavours are familiar, the plates are made for sharing, and nobody needs a lesson.",
+      "## Choosing a Spanish Restaurant in Calgary",
+      "Spanish restaurants in Calgary vary a lot, so it helps to know what you're looking for. A few things are worth checking before you book:",
+      "- A menu built for sharing, with enough small plates to put together a proper spread.",
+      "- Paella made to order. It takes time to cook well, so a wait is normal.",
+      "- A room where you can linger. Tapas are meant to be enjoyed slowly.",
+      "- Staff who recommend with confidence. A good server will steer you towards what works for your table.",
+      "## Spanish Food at Barcelona Tavern",
+      "Barcelona Tavern is an independent, owner-led restaurant on Stephen Avenue, and our approach is Mediterranean-inspired and Calgary-infused. In practice, that means tapas sit at the centre of the menu, paella is our signature, and the whole table is meant to share. It also means Alberta beef sits beside Mediterranean spice. Our Messi Burger, for example, pairs Spanish chorizo with Alberta wagyu.",
+      "Coming with a bigger group? Our Party Paella is made for the whole table. And if you're planning a celebration or a work dinner, ask us about private dining.",
+      "Nobody rushes a table here. Come hungry, order a few plates, and settle in!",
+      "Ready to try it? Reserve a table now!",
+      "## FAQs",
+      "### What are tapas?",
+      "Small plates meant for sharing. Tapas aren't one specific dish. They're a style of eating, where a table orders several plates and passes them around.",
+      "### How many tapas should we order?",
+      "For a full meal, two to three plates per person is a good rule of thumb. Order in rounds so you can add more if you're still hungry.",
+      "### Is paella always made with seafood?",
+      "No. Traditional Valencian paella uses chicken, rabbit, and beans. Seafood, mixed, and vegetable versions are all common.",
+      "### Is Spanish food the same as Mediterranean food?",
+      "They overlap, but they aren't identical. Spain shares the Mediterranean emphasis on olive oil, seafood, and vegetables, and it also has regional dishes of its own."
+    ],
+    "relatedSlugs": [
+      "mediterranean-dining-calgary-sharing-guide",
+      "happy-hour-barcelona-tavern-calgary"
+    ],
+    "cta": {
+      "label": "Reserve a table",
+      "href": "reserve"
+    }
+  },
+  {
+    "slug": "mediterranean-dining-calgary-sharing-guide",
+    "public": true,
+    "title": "Mediterranean Dining in Calgary: A Sharing Guide",
+    "excerpt": "How to enjoy Mediterranean dining in Calgary: what each region brings to the table, how to build a shared order, what to sip and when it works best.",
+    "publishedAt": "14-12-2026",
+    "categories": [
+      "Food",
+      "Guides"
+    ],
+    "tags": [
+      "Mediterranean",
+      "Sharing Plates",
+      "Tapas",
+      "Calgary Restaurants",
+      "Group Dining"
+    ],
+    "heroImage": "/images/food5.jpg",
+    "featureImage": "/images/food3.jpg",
+    "listImage": "/images/food5.jpg",
+    "content": [
+      "Mediterranean dining in Calgary is less about one menu and more about one habit: ordering together. Plates land in the middle, everyone reaches in, and dinner stretches out for as long as the conversation does.",
+      "This guide skips the dish-by-dish basics and looks at how to actually enjoy that style of meal: what the wider region brings to the table, how to build an order, what to sip alongside it and when it works best.",
+      "## What Makes Mediterranean Food Special?",
+      "Mediterranean cuisine draws inspiration from countries surrounding the Mediterranean Sea, including Spain, Italy, Greece, and parts of North Africa and the Middle East.",
+      "Although each region has its own food traditions, several ingredients and cooking styles are commonly associated with Mediterranean cooking.",
+      "Some of its defining features include:",
+      "- **Fresh vegetables:** Tomatoes, peppers, eggplant, cucumbers, and leafy greens are widely used.",
+      "- **Olive oil:** A staple ingredient used in cooking, dressings, and marinades.",
+      "- **Seafood:** Fish and shellfish feature prominently in many coastal food traditions.",
+      "- **Herbs and spices:** Garlic, oregano, basil, parsley, rosemary, and other seasonings add depth to dishes.",
+      "- **Grains and legumes:** Rice, chickpeas, lentils, and other grains provide variety and texture.",
+      "- **Simple cooking techniques:** Grilling, roasting, baking, and slow cooking help bring out the natural flavours of ingredients.",
+      "The combination of these ingredients creates a style of food that is varied, flavourful, and connected to regional traditions.",
+      "## What Makes Mediterranean Dining Different?",
+      "Mediterranean dining is not only about the ingredients. It is also about how food is enjoyed.",
+      "In many Mediterranean food cultures, meals are social occasions. People gather around the table, share different dishes, and take time to enjoy the experience.",
+      "Here are a few elements that make this style of dining stand out.",
+      "### A Variety of Flavours in One Meal",
+      "Mediterranean cuisine combines fresh, savoury, tangy, and aromatic flavours. Ingredients such as lemon, garlic, olive oil, herbs, and spices create interesting combinations without relying on complicated preparations.",
+      "### Sharing and Social Dining",
+      "Many Mediterranean meals include dishes designed for sharing. Spanish tapas are a particularly familiar example, allowing everyone at the table to try different preparations.",
+      "### Regional Food Traditions",
+      "Mediterranean cuisine is not one single cooking style. Spanish paella, Greek salads, Italian pasta, and North African tagines all reflect different culinary traditions.",
+      "This regional variety gives diners plenty of ways to explore the cuisine.",
+      "### Food That Brings People Together",
+      "From family meals to dinners with friends, Mediterranean dining often places importance on spending time together. The combination of shared dishes and relaxed meals makes it suitable for a range of occasions."
+    ],
+    "highlight": "Around the Mediterranean Table",
+    "extraContent": [
+      "The Mediterranean spans many coasts, and each one leaves its mark on the plate. A quick map of what to expect:",
+      "| Region | Flavours to expect | Plates to look for",
+      "| Greece | Lemon, oregano, feta, olive oil | Greek salad, grilled octopus, souvlaki",
+      "| Italy | Tomato, basil, good olive oil, garlic | Antipasti, simple pastas, grilled fish",
+      "| Levant | Tahini, sumac, mint, chickpeas | Hummus, falafel, tabbouleh",
+      "| North Africa | Warm spices, preserved lemon, harissa | Tagines, couscous",
+      "| Iberia | Smoked paprika, saffron, seafood | Tapas, paella (more in our [Spanish food guide](/blog/spanish-food-calgary-tapas-paella/))",
+      "The common thread is generosity: plenty of plates, plenty of colour and a lot of olive oil.",
+      "## How to Build a Shared Table",
+      "Ordering for the table is a rhythm, not a formula. Here is an order that works for most groups:",
+      "- **Start light.** A dip with warm bread, olives or a fresh salad gets everyone picking and talking.",
+      "- **Add something from the sea.** Grilled or pan-cooked seafood brings freshness and variety.",
+      "- **Bring in vegetables.** Grilled or roasted vegetables balance the richer plates.",
+      "- **Choose one hearty centrepiece.** A rice dish, a grilled main or a slow-cooked plate gives the table something to gather around.",
+      "- **Order in rounds.** Start with a few plates, then add more as you go instead of ordering everything at once.",
+      "A good rule of thumb is two or three plates per person, adjusted for appetite and how many hearty dishes are in the mix. Ask your server if you're unsure; they'll usually steer you well.",
+      "## What to Sip, and When It Works",
+      "Mediterranean flavours lean on lemon, herbs and olive oil, so lighter, brighter drinks tend to match well. Crisp whites, rosé, sparkling wine and vermouth are classic companions, and a citrusy cocktail or a mint tea does the same job without alcohol.",
+      "This style of dining suits more than one kind of night:",
+      "- **Date night:** small plates keep the evening slow and relaxed.",
+      "- **Friends and birthdays:** plenty to pass around, and no one is stuck with the wrong order.",
+      "- **Team dinners and larger groups:** sharing makes ordering simple and keeps everyone included.",
+      "- **Warm evenings:** light, fresh dishes pair well with patio weather.",
+      "## Sharing Plates at Barcelona Tavern!",
+      "Barcelona Tavern on Stephen Avenue is Mediterranean inspired and Calgary infused, with Spanish roots and an independent, owner-led feel. It's built for the kind of meal this guide describes: a table of plates, good company and no rush.",
+      "Want the Spanish side in detail? Read our [guide to Spanish food in Calgary](/blog/spanish-food-calgary-tapas-paella/), then [view the menu](/menu/) and plan your table.",
+      "Book your table now!",
+      "## FAQs",
+      "### Is Mediterranean food healthy?",
+      "It often leans on vegetables, olive oil, seafood, grains and legumes, so many people find it a lighter way to eat. What you order still matters, so mix fresh plates with richer ones.",
+      "### Is there something for vegetarians?",
+      "Usually, yes. Dips, salads, grilled vegetables, legumes and rice dishes make vegetarian sharing easy.",
+      "### How many dishes should we order?",
+      "Two or three plates per person is a good starting point. Order in rounds so you can add more as you go.",
+      "### What's the difference between meze and tapas?",
+      "Both are small plates for sharing. Meze comes from the eastern Mediterranean, tapas from Spain, and each has its own dishes and flavours.",
+      "### Is Mediterranean dining good for large groups?",
+      "Yes. Shared plates keep ordering simple and let everyone try a bit of everything."
+    ],
+    "relatedSlugs": [
+      "spanish-food-calgary-tapas-paella",
+      "happy-hour-barcelona-tavern-calgary"
+    ],
+    "cta": {
+      "label": "Book your table",
+      "href": "reserve"
+    }
   }
 ]
