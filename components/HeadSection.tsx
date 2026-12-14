@@ -1,9 +1,11 @@
 ﻿type HeadSectionProps = {
   title: string;
   bgImg: string;
+  // Extra words read by search engines and screen readers, not shown on screen.
+  srSuffix?: string;
 };
 
-const HeadSection = ({ title, bgImg }: HeadSectionProps) => {
+const HeadSection = ({ title, bgImg, srSuffix }: HeadSectionProps) => {
   // const backgroundImage = "bar.webp";
   const backgroundImage = "interior1.webp";
   const sectionBackgroundImage = bgImg?.trim() ? bgImg : backgroundImage;
@@ -32,6 +34,7 @@ const HeadSection = ({ title, bgImg }: HeadSectionProps) => {
             }}
           >
             {title}
+            {srSuffix ? <span className="sr-only"> {srSuffix}</span> : null}
           </h1>
 
           <div className="w-24 h-px bg-white/40 mt-6 md:mt-8"></div>

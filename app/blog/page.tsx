@@ -4,7 +4,7 @@ import HeadSection from "@/components/HeadSection";
 import BookTableSectionStandalone from "@/components/home/BookTableSectionStandalone";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Calgary Food & Cocktail Blog",
   description:
     "Guides, stories, and updates from Barcelona Tavern covering Calgary nightlife, happy hour, patio season, and dining.",
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <>
-      <HeadSection title="Blog" bgImg="/images/interior.jpg" />
+      <HeadSection title="Blog" srSuffix="on food and cocktails in Calgary" bgImg="/images/interior.jpg" />
       <BlogSection />
       <BookTableSectionStandalone />
     </>

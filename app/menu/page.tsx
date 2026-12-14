@@ -5,7 +5,7 @@ import MenuSection from "@/components/menu/MenuSection";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Menu",
+  title: "Tapas, Paella & Cocktail Menu in Calgary",
   description:
     "Explore Barcelona Tavern's menu of bold small plates, handcrafted cocktails, and seasonal dishes in downtown Calgary.",
   alternates: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <>
-      <HeadSection title="Our menu" bgImg="/images/menu.webp" />
+      <HeadSection title="Our menu" srSuffix="of tapas, paella and cocktails in Calgary" bgImg="/images/menu.webp" />
       <Suspense fallback={<div>Loading menu...</div>}>
         <MenuSection />
       </Suspense>
