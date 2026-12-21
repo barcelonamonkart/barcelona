@@ -7,9 +7,10 @@ import menuData from "@/components/menu/menuSection.json";
 import { RESERVATION_URL } from "@/lib/reservation";
 
 export const metadata: Metadata = {
-  title: "Happy Hour in Downtown Calgary",
+  // absolute: the title already names the restaurant, so skip the layout suffix.
+  title: { absolute: "Happy Hour in Downtown Calgary | Barcelona Tavern" },
   description:
-    "Happy hour in downtown Calgary: weekdays 2–6 PM and 9 PM to close, weekends and holidays 12–6 PM. Tapas from $4.50, drinks from $5.",
+    "Happy hour on Stephen Avenue, twice daily, Monday to Friday. $5 house lager and highballs, $7 wine and tapas from $4.50. Book your table in downtown Calgary.",
   alternates: {
     canonical: "/happy-hour",
   },
@@ -21,9 +22,7 @@ const TIMES = [
 ];
 
 const INTRO = [
-  "## Happy Hour on 8 Ave SW",
-  "Finish work, meet your friends and start with a few plates. Our happy hour brings shareable tapas, beer, wine and highballs to the table twice a day from Monday to Friday, with afternoon times on weekends and holidays too.",
-  "You will find us at 318 8 Ave SW in downtown Calgary.",
+  "Finish work, meet your friends and start with a few plates. Barcelona Tavern's happy hour on 8 Ave SW brings shareable tapas, beer, wine and highballs to the table twice a day from Monday to Friday, with afternoon times on weekends and holidays too. Find us at 318 8 Ave SW, in the heart of downtown Calgary.",
 ];
 
 const FAQ = [
@@ -42,8 +41,7 @@ export default function HappyHourPage() {
   return (
     <>
       <HeadSection
-        title="Happy Hour"
-        srSuffix="in downtown Calgary"
+        title="Happy Hour in Downtown Calgary"
         bgImg="/images/drinks3.jpg"
       />
 

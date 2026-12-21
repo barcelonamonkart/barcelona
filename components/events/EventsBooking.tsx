@@ -84,31 +84,35 @@ const EventsBooking = () => {
           </h2>
 
           <div className="space-y-6 text-gray-600 leading-relaxed max-w-lg">
-            <p className="font-medium text-gray-800">
-              Your Night. Over a Decade of Getting It Right.
+            <p>
+              Barcelona Tavern has been the location for many of downtown
+              Calgary&apos;s most memorable events since 2014. Located on Stephen
+              Avenue in downtown Calgary, we are an ideal venue for a variety of
+              types of events, including birthday parties, corporate events,
+              rehearsal dinners and retirement celebrations. We tailor the
+              entire event to suit the needs of your group. Your tailored event
+              will include a customized menu, a customized beverage package, and
+              a dedicated team of employees who can read the room.
             </p>
             <p>
-              Barcelona has been the backdrop for some of downtown Calgary&apos;s
-              best nights since 2014. Birthdays that went past midnight.
-              Promotions toasted with the good stuff. Rehearsal dinners where
-              everyone finally relaxed. Retirement parties where the speeches
-              ran long and nobody minded.
+              We host our events like a bar where you can have a great time, not
+              just like a regular banquet room. Our kitchen will serve paella
+              pans and tapas boards to share, and the bar will keep serving
+              sangria. Your guests will have food that creates conversation
+              amongst themselves, and our staff will provide service that makes
+              your guests feel well cared for.
             </p>
             <p>
-              We don&apos;t do events like a banquet hall with better lighting. We do
-              them like a tavern that knows how to throw a party: a kitchen that
-              sends out paella pans and tapas boards like clockwork, a floor
-              team that reads the room, and a bar that keeps the sangria
-              flowing.
+              Whether you&apos;re looking for a semi-private space for 12 guests or
+              want to host your event in our entire venue (with a capacity of
+              100+), we can help you create the perfect floor plan. For smaller
+              events, we offer the option to reserve a specific section of the
+              restaurant so you can enjoy a more intimate dining experience. If
+              you are hosting a larger event, we can make the entire restaurant
+              available to you.
             </p>
             <p>
-              Whether you need a semi-private corner for 12 or the whole room
-              for 100+, we&apos;ll build the evening around you: a custom menu, a
-              curated drinks package, and the kind of service that makes your
-              guests feel like they&apos;re the only ones here.
-            </p>
-            <p>
-              <i>Menus and packages available on request.</i>
+              <i>Menus and packages are available on request.</i>
             </p>
           </div>
 

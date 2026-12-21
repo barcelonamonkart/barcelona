@@ -5,9 +5,12 @@ import HeadSection from "@/components/HeadSection";
 import BookTableSectionStandalone from "@/components/home/BookTableSectionStandalone";
 
 export const metadata: Metadata = {
-  title: "Private Events & Bookings",
+  // absolute: the title already names the restaurant, so skip the layout suffix.
+  title: {
+    absolute: "Private Events & Group Dining in Calgary | Barcelona Tavern",
+  },
   description:
-    "Host your next private event, birthday, or large party at Barcelona Tavern. Book our downtown Calgary space for cocktails, dining, and memorable nights out.",
+    "Host your birthday, rehearsal dinner or office party at Barcelona Tavern on Stephen Avenue. Private dining for 12 to 100+ guests in downtown Calgary.",
   alternates: {
     canonical: "/events",
   },
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <>
-      <HeadSection title="Events" bgImg="/images/private_dining.webp"/>
+      <HeadSection title="Private Events" bgImg="/images/private_dining.webp"/>
       <EventsBooking /> 
       <ContactSection />
       {/* <BookTableSectionStandalone /> */}
