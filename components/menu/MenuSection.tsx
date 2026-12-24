@@ -99,11 +99,40 @@ const MenuSection = () => {
 
         {/* Menu Grid */}
         <div className="md:columns-2 md:gap-16 min-h-[450px]">
-          {currentSections.map((section, idx) => (
+          {currentSections.map((section, idx) =>
+            section.category === "ADD-ONS" ? (
+              // Full-width highlighted box under the dishes (spans both columns).
+              <div
+                key={`${activeTab}-${idx}`}
+                id={createSectionId(section.category)}
+                className="animate-fadeIn mt-10 mb-12 bg-[#fff2e5] px-6 py-8 md:px-10 scroll-mt-40 [column-span:all]"
+              >
+                <h3 className="text-xl text-amber-600 md:text-2xl font-bold tracking-[0.1em] uppercase">
+                  {section.category}
+                </h3>
+                <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
+                  {section.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="group flex items-baseline justify-between gap-4 border-b border-[#ffe1c2] py-3"
+                    >
+                      <span className="text-base md:text-xl font-jost font-normal text-[#3B2417] tracking-wide capitalize transition-colors group-hover:text-amber-600">
+                        {item.name.toLowerCase()}
+                      </span>
+                      <span className="text-base md:text-xl font-light text-[#3B2417] ml-4 italic">
+                        {item.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
             <div
               key={`${activeTab}-${idx}`}
               id={createSectionId(section.category)}
-              className="space-y-8 animate-fadeIn mb-12 break-inside-avoid scroll-mt-40"
+              className={`space-y-8 animate-fadeIn mb-12 scroll-mt-40 ${
+                section.category === "BREAKFAST" ? "" : "break-inside-avoid"
+              }`}
             >
               <div className="flex items-center justify-between border-b border-gray-100 pb-4">
                 <div>
@@ -141,7 +170,7 @@ const MenuSection = () => {
 
               <div className="space-y-10">
                 {section.items.map((item, itemIdx) => (
-                  <div key={itemIdx} className="group cursor-default">
+                  <div key={itemIdx} className="group cursor-default break-inside-avoid">
                     {item.group && (
                       <h4 className="pt-7 pb-2 text-base font-bold tracking-[0.1em] text-gray-900">
                         {item.group}
@@ -187,7 +216,8 @@ const MenuSection = () => {
                 ))}
               </div>
             </div>
-          ))}
+            ),
+          )}
         </div>
       </div>
 
