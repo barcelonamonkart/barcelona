@@ -44,7 +44,7 @@
           "description": "Stuffed with mozzarella and goat cheese, San Marzano tomato sauce, Crispy garlic rosemary flatbread"
         },
         {
-          "name": "PEI MUSSELS AND LOBSTERS",
+          "name": "PEI MUSSELS AND LOBSTER",
           "price": "$27",
           "description": "Chorizo, Lobster, Fresh mussels, House made lobster mussel sauce"
         },
@@ -91,7 +91,7 @@
         {
           "name": "AHI TUNA BOWL",
           "price": "$26.50",
-          "description": "Fresh ahi tuna, Edamame, Furikake, Avocado, Mandarin and gooseberries, Pickled onions"
+          "description": "Fresh ahi tuna, Edamame, Furikake, Avocado, Mandarin and gooseberries, Pickled ginger"
         },
         {
           "name": "CHEF\u0027S SOUP",
@@ -243,11 +243,6 @@
           "name": "STEELHEAD TROUT",
           "price": "$31",
           "description": "Pan seared fresh trout filet, Crispy saffron rice, Mild coconut curry sauce, Roasted vegetables"
-        },
-        {
-          "name": "PEI MUSSELS AND LOBSTER",
-          "price": "$27",
-          "description": "Fresh PEI mussels, Lobster, Chorizo, House made lobster mussel sauce"
         }
       ]
     },
