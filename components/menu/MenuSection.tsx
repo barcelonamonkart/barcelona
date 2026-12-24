@@ -18,7 +18,7 @@ const parseWinePrices = (price: string) => {
 };
 
 const winePriceColumnsClass = "w-[220px] grid grid-cols-3 gap-x-3 text-right";
-const tabs = ["FOOD", "DRINKS", "HAPPY_HOURS"] as const;
+const tabs = ["BREAKFAST", "FOOD", "DRINKS", "HAPPY_HOURS"] as const;
 
 type TabKey = (typeof tabs)[number];
 
@@ -50,8 +50,8 @@ const MenuSection = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
-  const activeTab: TabKey =
-    tabParam === "DRINKS" || tabParam === "HAPPY_HOURS" ? tabParam : "FOOD";
+  // No ?tab= opens Breakfast. Links with ?tab=FOOD, DRINKS etc. still work.
+  const activeTab: TabKey = tabs.find((tab) => tab === tabParam) ?? "BREAKFAST";
   const currentSections = typedMenuData[activeTab] || [];
 
   useEffect(() => {
@@ -69,8 +69,8 @@ const MenuSection = () => {
   return (
     <section className="w-full bg-white py-30 px-6 md:px-12 lg:px-24 font-sans transition-all duration-500">
       <div className="max-w-7xl mx-auto">
-        {/* Tab Navigation */}
-        <div className="flex justify-start md:justify-center items-center gap-x-6 md:gap-x-12 mb-20 border-b border-gray-100 pb-2 overflow-x-auto md:overflow-x-visible scrollbar-hide">
+        {/* Tab Navigation. On phones it sticks under the 96px (top-24) site header. */}
+        <div className="sticky top-24 z-40 -mx-6 bg-white px-6 pt-2 md:static md:mx-0 md:px-0 md:pt-0 flex justify-start md:justify-center items-center gap-x-6 md:gap-x-12 mb-20 border-b border-gray-100 pb-2 overflow-x-auto md:overflow-x-visible scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab}

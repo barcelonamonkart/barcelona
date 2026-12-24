@@ -636,6 +636,168 @@
       ]
     }
   ],
+  "BREAKFAST": [
+    {
+      "category": "BREAKFAST",
+      "items": [
+        {
+          "name": "BARCELONA BENNY",
+          "price": "$15",
+          "description": "Seared House Chorizo | Toasted Muffin | Brown Butter Hollandaise"
+        },
+        {
+          "name": "STAMPEDE BENNY",
+          "price": "$17",
+          "description": "Maple Pepper Bacon | Roasted Heirloom Tomato | Fresh Avocado | Chef's Hollandaise"
+        },
+        {
+          "name": "BREAKFAST SANDWICH",
+          "price": "$13",
+          "description": "Toasted Brioche | Maple Pepper Bacon | Spanish Fried Egg | Aged Provolone | Romesco Sauce"
+        },
+        {
+          "name": "POTATO ROSTI HASH",
+          "price": "$19.75",
+          "description": "House Made Chorizo Sausage | Two Eggs Any Style | Crispy Jalapeño Hash"
+        },
+        {
+          "name": "COWBOY OMELET",
+          "price": "$15.50",
+          "description": "Maple Pepper Bacon | House-Made Chorizo | Roasted Shallot | Gouda | Sriracha Hollandaise"
+        },
+        {
+          "name": "EGG WHITE OMELET",
+          "price": "$15.50",
+          "description": "Sautéed Spinach | Baby Gem Tomatoes | Wild Mushrooms, Gouda | Fresh Avocado"
+        },
+        {
+          "name": "FREESTYLE BREAKY",
+          "price": "$15.50",
+          "description": "Two Eggs Any Style | Maple Pepper Bacon or Chef's Chorizo | Crispy Hash Browns"
+        },
+        {
+          "name": "AVOCADO TOAST",
+          "price": "$17",
+          "description": "Haas Avocado | Fresh Tomato | Basil Ricotta | Poached Eggs | Romesco Sauce, Sourdough"
+        },
+        {
+          "name": "SASKATOON BERRY “CRUNCH” FRENCH TOAST",
+          "price": "$13",
+          "description": "Fresh Saskatoon Berry Coulis | Whipped Cream"
+        },
+        {
+          "name": "ACAI POWER BOWL",
+          "price": "$17",
+          "description": "Fresh Strawberry & Banana | Acai & Goji Berries | Chia Seeds | Coconut Milk | Cold Oats"
+        }
+      ]
+    },
+    {
+      "category": "ADD-ONS",
+      "items": [
+        {
+          "name": "FREE RANGE EGG",
+          "price": "$2.50",
+          "description": ""
+        },
+        {
+          "name": "MAPLE PEPPER BACON",
+          "price": "$5",
+          "description": ""
+        },
+        {
+          "name": "HOUSE MADE CHORIZO SAUSAGE",
+          "price": "$5",
+          "description": ""
+        },
+        {
+          "name": "FRESH FRUIT",
+          "price": "$5",
+          "description": ""
+        },
+        {
+          "name": "HALF AVOCADO",
+          "price": "$4",
+          "description": ""
+        },
+        {
+          "name": "CRISPY HASH BROWN",
+          "price": "$4",
+          "description": ""
+        },
+        {
+          "name": "FRESH VINE RIPE TOMATOES",
+          "price": "$3",
+          "description": ""
+        },
+        {
+          "name": "TOASTED BAGEL OR VIENNA RYE",
+          "price": "$4",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "JUICE BAR",
+      "items": [
+        {
+          "name": "ORANGE",
+          "price": "$3.75",
+          "description": ""
+        },
+        {
+          "name": "APPLE",
+          "price": "$3.75",
+          "description": ""
+        },
+        {
+          "name": "PINK GRAPEFRUIT",
+          "price": "$3.75",
+          "description": ""
+        },
+        {
+          "name": "TOMATO",
+          "price": "$3.75",
+          "description": ""
+        },
+        {
+          "name": "PINEAPPLE",
+          "price": "$3.75",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "JAVA BAR",
+      "items": [
+        {
+          "name": "CAPPUCCINO",
+          "price": "$4.95",
+          "description": ""
+        },
+        {
+          "name": "AMERICANO",
+          "price": "$4.95",
+          "description": ""
+        },
+        {
+          "name": "LATTE",
+          "price": "$4.95",
+          "description": ""
+        },
+        {
+          "name": "ESPRESSO",
+          "price": "$3.75",
+          "description": ""
+        },
+        {
+          "name": "DBL ESPRESSO",
+          "price": "$5.25",
+          "description": ""
+        }
+      ]
+    }
+  ],
   "HAPPY_HOURS": [
     {
       "category": "ART OF SHARING (TAPAS)",
