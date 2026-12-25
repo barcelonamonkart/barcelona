@@ -42,27 +42,50 @@ const HOLIDAY_POSTER: PopupPoster = {
   ratio: 1080 / 1350,
 };
 
-const getPosterForToday = (): PopupPoster | undefined => {
+// One-off event poster. On these dates it opens after the visitor closes the
+// first poster.
+const EVENT_DATES = ["2026-12-25", "2026-12-26"];
+const EVENT_POSTER: PopupPoster = {
+  src: "/weeklyFeatures/santaRumba.webp",
+  alt: "Santa Se Fue de Rumba, Saturday December 26 at Barcelona Tavern with DJ Yago and DJ Gato. Music starts at 8:30 PM, $15 cover",
+  ratio: 1080 / 1350,
+};
+
+// Posters to show today, in order. Closing one opens the next.
+const getPostersForToday = (): PopupPoster[] => {
   const now = new Date();
   // en-CA formats as YYYY-MM-DD.
   const calgaryDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Edmonton",
   }).format(now);
 
-  return HOLIDAY_DATES.includes(calgaryDate)
-    ? HOLIDAY_POSTER
-    : WEEKLY_POSTERS[now.getDay()];
+  const posters: PopupPoster[] = [];
+  if (HOLIDAY_DATES.includes(calgaryDate)) {
+    posters.push(HOLIDAY_POSTER);
+  } else if (WEEKLY_POSTERS[now.getDay()]) {
+    posters.push(WEEKLY_POSTERS[now.getDay()]);
+  }
+  if (EVENT_DATES.includes(calgaryDate)) posters.push(EVENT_POSTER);
+  return posters;
 };
 
 export default function Popup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [poster, setPoster] = useState<PopupPoster | null>(null);
+  const [posters, setPosters] = useState<PopupPoster[]>([]);
+  const [index, setIndex] = useState(0);
+  const poster = posters[index];
+
+  // Close the current poster; open the next one if there is one.
+  const close = () => {
+    if (index < posters.length - 1) setIndex(index + 1);
+    else setIsOpen(false);
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const todaysPoster = getPosterForToday();
-      if (!todaysPoster) return;
-      setPoster(todaysPoster);
+      const todaysPosters = getPostersForToday();
+      if (todaysPosters.length === 0) return;
+      setPosters(todaysPosters);
       setIsOpen(true);
     }, 3000);
 
@@ -74,7 +97,7 @@ export default function Popup() {
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        close();
       }
     };
 
@@ -85,14 +108,15 @@ export default function Popup() {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, index, posters]);
 
   if (!isOpen || !poster) return null;
 
   return (
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-3 sm:p-5"
-      onClick={() => setIsOpen(false)}
+      onClick={close}
     >
       <div
         className="relative w-full overflow-hidden"
@@ -103,7 +127,7 @@ export default function Popup() {
       >
         {/* Close Button - Top Right */}
         <button
-          onClick={() => setIsOpen(false)}
+          onClick={close}
           className="cursor-pointer absolute right-1 top-1 sm:right-2 sm:top-3 z-20 flex h-12 w-12 items-center justify-center rounded-full text-4xl font-medium md:font-bold leading-none text-white transition hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
         >
           &times;
@@ -113,6 +137,7 @@ export default function Popup() {
         {(() => {
           const image = (
             <Image
+              key={poster.src}
               src={poster.src}
               alt={poster.alt}
               fill
