@@ -4,24 +4,63 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+type PopupPoster = {
+  src: string;
+  alt: string;
+  href?: string; // leave out for a poster that is not a link
+  ratio: number; // width / height of the image
+};
+
+const weekly = (src: string, alt: string): PopupPoster => ({
+  src,
+  alt,
+  href: "/menu/?tab=HAPPY_HOURS",
+  ratio: 1,
+});
+
 // Index = Date.getDay() (0 = Sunday). No popup on weekends.
-const WEEKLY_POSTERS: Record<number, { src: string; alt: string }> = {
-  1: { src: "/weeklyFeatures/monday.webp", alt: "Monday Weekly Feature" },
-  2: { src: "/weeklyFeatures/tuesday.webp", alt: "Tuesday Weekly Feature" },
-  3: { src: "/weeklyFeatures/wednesday.webp", alt: "Wednesday Weekly Feature" },
-  4: { src: "/weeklyFeatures/thurday.webp", alt: "Thursday Weekly Feature" },
-  5: { src: "/weeklyFeatures/friday.webp", alt: "Friday Weekly Feature" },
+const WEEKLY_POSTERS: Record<number, PopupPoster> = {
+  1: weekly("/weeklyFeatures/monday.webp", "Monday Weekly Feature"),
+  2: weekly("/weeklyFeatures/tuesday.webp", "Tuesday Weekly Feature"),
+  3: weekly("/weeklyFeatures/wednesday.webp", "Wednesday Weekly Feature"),
+  4: weekly("/weeklyFeatures/thurday.webp", "Thursday Weekly Feature"),
+  5: weekly("/weeklyFeatures/friday.webp", "Friday Weekly Feature"),
+};
+
+// The holiday hours poster replaces the weekly one on these dates only
+// (Calgary time): Dec 24, 25 and 26, then Dec 31 and Jan 1.
+const HOLIDAY_DATES = [
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-31",
+  "2027-01-01",
+];
+const HOLIDAY_POSTER: PopupPoster = {
+  src: "/weeklyFeatures/holidayHours.webp",
+  alt: "Barcelona Tavern holiday hours: December 24 open 11 AM to 3 PM, December 25 closed, December 26 opening at 8 PM for Latin Night, January 1 closed",
+  ratio: 1080 / 1350,
+};
+
+const getPosterForToday = (): PopupPoster | undefined => {
+  const now = new Date();
+  // en-CA formats as YYYY-MM-DD.
+  const calgaryDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Edmonton",
+  }).format(now);
+
+  return HOLIDAY_DATES.includes(calgaryDate)
+    ? HOLIDAY_POSTER
+    : WEEKLY_POSTERS[now.getDay()];
 };
 
 export default function Popup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [poster, setPoster] = useState<{ src: string; alt: string } | null>(
-    null,
-  );
+  const [poster, setPoster] = useState<PopupPoster | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const todaysPoster = WEEKLY_POSTERS[new Date().getDay()];
+      const todaysPoster = getPosterForToday();
       if (!todaysPoster) return;
       setPoster(todaysPoster);
       setIsOpen(true);
@@ -56,7 +95,10 @@ export default function Popup() {
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full overflow-hidden max-w-[min(95vw,70vh,800px)]"
+        className="relative w-full overflow-hidden"
+        // Keep the whole poster on screen: its height stays within 70% of the
+        // screen height (same as the square weekly posters), whatever its shape.
+        style={{ maxWidth: `min(95vw, ${poster.ratio * 70}vh, 800px)` }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button - Top Right */}
@@ -67,21 +109,37 @@ export default function Popup() {
           &times;
         </button>
 
-        {/* Poster Image Container */}
-        <Link
-          href="/menu/?tab=HAPPY_HOURS"
-          onClick={() => setIsOpen(false)}
-          className="relative block w-full cursor-pointer aspect-square"
-        >
-          <Image
-            src={poster.src}
-            alt={poster.alt}
-            fill
-            priority
-            sizes="(max-width: 640px) 95vw, 420px"
-            className="object-contain"
-          />
-        </Link>
+        {/* Poster image. It links somewhere only when the poster has an href. */}
+        {(() => {
+          const image = (
+            <Image
+              src={poster.src}
+              alt={poster.alt}
+              fill
+              priority
+              sizes="(max-width: 640px) 95vw, 420px"
+              className="object-contain"
+            />
+          );
+
+          return poster.href ? (
+            <Link
+              href={poster.href}
+              onClick={() => setIsOpen(false)}
+              className="relative block w-full cursor-pointer"
+              style={{ aspectRatio: poster.ratio }}
+            >
+              {image}
+            </Link>
+          ) : (
+            <div
+              className="relative block w-full"
+              style={{ aspectRatio: poster.ratio }}
+            >
+              {image}
+            </div>
+          );
+        })()}
       </div>
     </div>
   );
