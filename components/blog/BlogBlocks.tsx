@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 //   "## Heading", "### Subheading", "- list item", anything else = paragraph.
 //   "| cell | cell" table rows (the first row is the header),
 //   **bold** and [link text](/path/) work inside text and table cells.
-// Under a "## FAQ" heading, each "### question" and its answer become an
+// Under a "## FAQ" (or "## Frequently asked questions") heading, each "### question" and its answer become an
 // accordion item.
 
 const withMarkup = (text: string): ReactNode[] =>
@@ -159,7 +159,7 @@ export default function BlogBlocks({ blocks }: { blocks: string[] }) {
           {block.slice(3)}
         </h2>,
       );
-      if (/^## FAQ/i.test(block)) faqs = [];
+      if (/^## (FAQ|Frequently asked)/i.test(block)) faqs = [];
     } else {
       output.push(<p key={index}>{withMarkup(block)}</p>);
     }

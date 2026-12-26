@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   // absolute: the title already names the restaurant, so skip the layout suffix.
   title: { absolute: "Menu: Tapas, Paella & Pizza | Barcelona Tavern Calgary" },
   description:
-    "Browse the Barcelona Tavern menu on Stephen Avenue: tapas, paella, wood-fired pizza, steaks and churros. Book your table in downtown Calgary.",
+    "Browse the Barcelona Tavern menu on Stephen Avenue: breakfast, tapas, paella, wood-fired pizza and steaks. Book your table in downtown Calgary.",
   alternates: {
     canonical: "/menu",
   },
