@@ -43,5 +43,6 @@ next-env.d.ts
 
 restaurant_menu_html_css.html
 
-# local release notes
-RELEASE_NOTE.md
+# markdown files (keep README.md only)
+*.md
+!README.md
