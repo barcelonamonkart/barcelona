@@ -27,27 +27,17 @@ const WEEKLY_POSTERS: Record<number, PopupPoster> = {
   5: weekly("/weeklyFeatures/friday.webp", "Friday Weekly Feature"),
 };
 
-// The holiday hours poster replaces the weekly one on these dates only
-// (Calgary time): Dec 24, 25 and 26, then Dec 31 and Jan 1.
+// On these dates (Calgary time) the holiday hours poster opens after the
+// visitor closes the weekly poster: Dec 29 to Dec 31, then Jan 1.
 const HOLIDAY_DATES = [
-  "2026-12-24",
-  "2026-12-25",
-  "2026-12-26",
+  "2026-12-29",
+  "2026-12-30",
   "2026-12-31",
   "2027-01-01",
 ];
 const HOLIDAY_POSTER: PopupPoster = {
   src: "/weeklyFeatures/holidayHours.webp",
   alt: "Barcelona Tavern holiday hours: December 24 open 11 AM to 3 PM, December 25 closed, December 26 opening at 8 PM for Latin Night, January 1 closed",
-  ratio: 1080 / 1350,
-};
-
-// One-off event poster. On these dates it opens after the visitor closes the
-// first poster.
-const EVENT_DATES = ["2026-12-25", "2026-12-26"];
-const EVENT_POSTER: PopupPoster = {
-  src: "/weeklyFeatures/santaRumba.webp",
-  alt: "Santa Se Fue de Rumba, Saturday December 26 at Barcelona Tavern with DJ Yago and DJ Gato. Music starts at 8:30 PM, $15 cover",
   ratio: 1080 / 1350,
 };
 
@@ -60,12 +50,8 @@ const getPostersForToday = (): PopupPoster[] => {
   }).format(now);
 
   const posters: PopupPoster[] = [];
-  if (HOLIDAY_DATES.includes(calgaryDate)) {
-    posters.push(HOLIDAY_POSTER);
-  } else if (WEEKLY_POSTERS[now.getDay()]) {
-    posters.push(WEEKLY_POSTERS[now.getDay()]);
-  }
-  if (EVENT_DATES.includes(calgaryDate)) posters.push(EVENT_POSTER);
+  if (WEEKLY_POSTERS[now.getDay()]) posters.push(WEEKLY_POSTERS[now.getDay()]);
+  if (HOLIDAY_DATES.includes(calgaryDate)) posters.push(HOLIDAY_POSTER);
   return posters;
 };
 
