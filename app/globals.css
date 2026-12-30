@@ -290,12 +290,6 @@ html {
   }
 }
 
-/* Christmas lights fade in once the header entrance animation has finished. */
-@keyframes xmasLightsIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 /* Preloader: the logo fills from the bottom with a moving wave, then the
    screen fades out. CSS only, so it works from the first paint. */
 .preloader {

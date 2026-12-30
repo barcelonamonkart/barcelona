@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import XmasLights from "@/components/christmas/XmasLights";
 import {
   Facebook,
   Instagram,
@@ -191,9 +190,6 @@ const Header = () => {
             : "absolute left-0 z-50 top-0 lg:top-[49px]"
         }`}
       >
-        <div className="animate-[xmasLightsIn_1.2s_ease-out_3100ms_backwards] motion-reduce:animate-none">
-          <XmasLights placement="top" />
-        </div>
         <div
           className={`absolute inset-0 ${
             isNavFixed

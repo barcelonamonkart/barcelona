@@ -9,7 +9,7 @@ import "./globals.css";
 import Popup from "@/components/PopUs";
 import { RESERVATION_URL } from "@/lib/reservation";
 import Preloader from "@/components/Preloader";
-import XmasOverlays from "@/components/christmas/XmasOverlays";
+import Snowfall from "@/components/christmas/SnowFall";
 
 const HOME_TITLE = "Barcelona Tavern | Spanish Tapas & Cocktails in Calgary";
 const HOME_DESCRIPTION =
@@ -132,7 +132,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
         <Preloader />
-        <XmasOverlays />
+        <Snowfall />
         <SmoothScroll />
         <PageTransitions />
         <Header />

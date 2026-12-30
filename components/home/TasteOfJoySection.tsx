@@ -6,6 +6,11 @@ import Link from "next/link";
 
 const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
   {
+    name: "Breakfast",
+    img: "/images/breakfast.jpg",
+    ref: "/menu/?tab=BREAKFAST"
+  },
+  {
     name: "Happy Hours",
     img: "/happyhours.jpg",
     ref: "/happy-hour/"
@@ -24,7 +29,7 @@ const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
 
 // All cards are on screen together on large screens, so they reveal one by
 // one with a delay. On smaller screens each card reveals as it scrolls in.
-const CARD_DELAYS = ["", "lg:delay-[500ms]", "lg:delay-[1000ms]"];
+const CARD_DELAYS = ["", "lg:delay-[500ms]", "lg:delay-[1000ms]", "lg:delay-[1500ms]"];
 
 export default function TasteOfJoySection() {
   return (
@@ -47,7 +52,7 @@ export default function TasteOfJoySection() {
         </div>
 
         {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 max-w-7xl mx-auto"> */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mx-auto">
           {EXPERIENCE_CATEGORIES.map((item, index) => (
             <Reveal
               key={index}
