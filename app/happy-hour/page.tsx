@@ -10,26 +10,26 @@ export const metadata: Metadata = {
   // absolute: the title already names the restaurant, so skip the layout suffix.
   title: { absolute: "Happy Hour in Downtown Calgary | Barcelona Tavern" },
   description:
-    "Happy hour on Stephen Avenue, twice daily, Monday to Friday. $5 house lager and highballs, $7 wine and tapas from $4.50. Book your table in downtown Calgary.",
+    "Happy hour on Stephen Avenue, Monday to Friday, 2 PM to 6 PM. $5 house lager and highballs, $7 wine, tapas from $4.50. Book a table in downtown Calgary.",
   alternates: {
     canonical: "/happy-hour",
   },
 };
 
 const TIMES = [
-  { days: "Monday to Friday", slots: ["2 PM – 6 PM", "9 PM – Close"] },
+  { days: "Monday to Friday", slots: ["2 PM – 6 PM"] },
   // Weekend and holiday times (12 PM – 6 PM) are left out until the client
   // confirms them: they clash with the opening hours (Sat 4 PM, Sun closed).
 ];
 
 const INTRO = [
-  "Finish work, meet your friends and start with a few plates. Barcelona Tavern's happy hour on 8 Ave SW brings shareable tapas, beer, wine and highballs to the table twice a day from Monday to Friday. Find us at 318 8 Ave SW, in the heart of downtown Calgary.",
+  "Finish work, meet your friends and start with a few plates. Barcelona Tavern's happy hour on 8 Ave SW brings shareable tapas, beer, wine and highballs to the table from 2 PM to 6 PM, Monday to Friday. Find us at 318 8 Ave SW, in the heart of downtown Calgary.",
 ];
 
 const FAQ = [
   "## FAQs",
   "### What time is happy hour at Barcelona Tavern?",
-  "Monday to Friday, from 2 PM to 6 PM and again from 9 PM until close.",
+  "Monday to Friday, from 2 PM to 6 PM.",
   "### Is there food on the happy hour menu?",
   "Yes. There are shareable plates such as tacos, patatas bravas, Nashville chicken sliders and oysters, along with drinks.",
   "### Can I book a table for happy hour?",
